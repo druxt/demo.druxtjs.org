@@ -40,7 +40,7 @@ variables:
 # Root tooling on the Node the site builds with. corepack reads the
 # packageManager field, so the npm the lockfile was written by installs it.
 .node:
-  image: node:16.18.1
+  image: node:16.20.2
   interruptible: true
   cache:
     key:
@@ -72,7 +72,7 @@ variables:
 # PHP 8.4 for the Drupal 11 backend, with Node 16 alongside for the generate
 # step that needs both running at once.
 .php-node:
-  image: php:8.4
+  image: php:8.6
   interruptible: true
   cache:
     key: php-8.4-composer
@@ -163,7 +163,7 @@ lint:audit:
 # On a current Node rather than the app's 16: the validator is renovate itself,
 # which needs Node 20 or later, and it reads only renovate.json.
 lint:renovate:
-  image: node:22
+  image: node:22.24.0
   stage: lint
   interruptible: true
   script:
@@ -187,7 +187,7 @@ lint:commit:
 # The work is the author's. No commit, merge request description or tracked
 # file may credit an AI tool as author, co-author or generator.
 lint:attribution:
-  image: node:16.18.1
+  image: node:16.20.2
   stage: lint
   interruptible: true
   variables:
@@ -200,7 +200,7 @@ lint:attribution:
 # Project voice over the markdown a change touches, its commit messages and
 # the merge request description. drupal/ is Drupal's own scaffold text.
 lint:prose:
-  image: node:16.18.1
+  image: node:16.20.2
   stage: lint
   interruptible: true
   variables:
@@ -218,7 +218,7 @@ lint:prose:
 
 lint:json:
   stage: lint
-  image: python:3.12-slim
+  image: python:3.15-slim
   interruptible: true
   script:
     - section_start "json" "Validating JSON"
@@ -234,7 +234,7 @@ lint:json:
 
 lint:shell:
   stage: lint
-  image: koalaman/shellcheck-alpine:v0.10.0
+  image: koalaman/shellcheck-alpine:v0.12.0
   interruptible: true
   before_script: []
   script:
@@ -244,7 +244,7 @@ lint:shell:
 # which nothing on the GitHub side lints before a push.
 lint:yaml:
   stage: lint
-  image: python:3.12-slim
+  image: python:3.15-slim
   interruptible: true
   variables:
     ACTIONLINT_VERSION: '1.7.12'
@@ -275,7 +275,7 @@ lint:yaml:
 
 secret-detection:
   stage: lint
-  image: alpine:3.21
+  image: alpine:3.25
   interruptible: true
   dependencies: []
   variables:
@@ -381,7 +381,7 @@ test:scripts:
 
 .playwright:
   extends: .node
-  image: mcr.microsoft.com/playwright:v1.44.1-jammy
+  image: mcr.microsoft.com/playwright:v1.66.0-jammy
   variables:
     PLAYWRIGHT_BASE_URL: http://127.0.0.1:3000
     VISUAL_RESULTS_DIR: test-results
