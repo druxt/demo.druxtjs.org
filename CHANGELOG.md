@@ -32,3 +32,8 @@ Changes to this site are recorded here. The format is
 ### Removed
 
 - Gitpod. The dev container replaces it.
+
+### Security
+
+- Drupal core 11.4.15 and JSON:API Resources 1.10.0, for the security
+  advisories SA-CORE-2026-020 and SA-CONTRIB-2026-0417.
