@@ -10,8 +10,9 @@ set -euo pipefail
 
 composer install
 drush -y site:install standard
-drush -y pm:enable tome_sync
+# The UUID first: once enabled, tome_sync exports every config change.
 drush -y config:set system.site uuid "$(sed -n 's/^uuid: *//p' config/system.site.yml)"
+drush -y pm:enable tome_sync
 drush -y config:import
 drush -y cache:rebuild
 drush php:script .devtools/import-content.php

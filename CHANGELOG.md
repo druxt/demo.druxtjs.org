@@ -24,6 +24,8 @@ Changes to this site are recorded here. The format is
 
 ### Changed
 
+- Drupal core 11.5.1. Provisioning sets the site UUID before it enables Tome, so
+  Tome no longer overwrites the committed `system.site.yml`.
 - Drupal 11, with the configuration and content re-exported from it. The
   Drupal 9.4 site and the core patch it needed are gone.
 - The front end installs with npm. The unused `yarn.lock` is gone.
