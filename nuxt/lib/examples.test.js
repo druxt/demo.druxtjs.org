@@ -70,6 +70,27 @@ describe('readExamples', () => {
     ])
   })
 
+  describe('when GitHub does not answer', () => {
+    const answer = answers([{ examples: [example(), commerce] }])
+    const failing = (times) => {
+      let asked = 0
+      return (url) => {
+        if (++asked <= times) throw new Error('status code 503')
+        return answer(url)
+      }
+    }
+
+    test('asks again', async () => {
+      expect(await readExamples(failing(2), { wait: 0 })).toHaveLength(2)
+    })
+
+    test('gives up after three times, and names what it asked for', async () => {
+      await expect(readExamples(failing(3), { wait: 0 })).rejects.toThrow(
+        `examples: ${REGISTRY}: status code 503`
+      )
+    })
+  })
+
   test('links to the source of the project StackBlitz runs, whatever else is listed', async () => {
     const links = { repository: 'https://example.com/elsewhere' }
     const [haven] = await readExamples(

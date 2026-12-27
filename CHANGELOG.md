@@ -33,7 +33,7 @@ Changes to this site are recorded here. The format is
 - The front end installs with npm. The unused `yarn.lock` is gone.
 - The GitHub workflow runs on every pull request, whatever it targets.
 - An example runs in a pane wider and taller than before, where the window has
-  the room. It can fill the window, open in a new tab, or be stopped.
+  the room. A running one can fill the window, and has a button to stop it.
 
 ### Removed
 

@@ -15,18 +15,40 @@ const COMMERCE =
 const EMBED_WIDTH = 768
 
 /**
+ * A GET that asks three times. GitHub now and then answers 503 for a moment,
+ * and that alone should not fail a build.
+ *
+ * @param {function} get - `async (url) => data`.
+ * @param {number} wait - Milliseconds before the second time, doubled after.
+ * @returns {function} The same, more patient.
+ */
+const patient = (get, wait) => async (url) => {
+  for (let left = 2, pause = wait; ; left--, pause *= 2) {
+    try {
+      return await get(url)
+    } catch (error) {
+      if (!left) throw new Error(`examples: ${url}: ${error.message}`)
+      await new Promise((resolve) => setTimeout(resolve, pause))
+    }
+  }
+}
+
+/**
  * The examples of the registry's first line, the current Druxt version's.
  *
  * @param {function} get - `async (url) => data`: a JSON GET.
+ * @param {object} [options] - How to ask.
+ * @param {number} [options.wait] - Milliseconds before asking a second time.
  * @returns {Promise<object[]>} `{ name, title, description, poster, source, stackblitz }`.
  */
-async function readExamples(get) {
-  const { lines } = await get(REGISTRY)
+async function readExamples(get, { wait = 5000 } = {}) {
+  const ask = patient(get, wait)
+  const { lines } = await ask(REGISTRY)
   const listed = [...((lines[0] || {}).examples || [])]
   if (!listed.length)
     throw new Error(`examples: no examples came back from ${REGISTRY}`)
   if (!listed.some(({ name }) => name === 'commerce')) {
-    const commerce = await get(COMMERCE)
+    const commerce = await ask(COMMERCE)
     const posterWide = new URL(commerce.posterWide, COMMERCE).href
     listed.splice(1, 0, { ...commerce, posterWide })
   }
