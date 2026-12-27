@@ -1,0 +1,89 @@
+{
+    "uuid": [
+        {
+            "value": "ac75725d-66f6-4360-9631-afb84c38994e"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "bundle": [
+        {
+            "target_id": "image",
+            "target_type": "media_type",
+            "target_uuid": "dc800171-04a8-44b1-8442-95e7d7782a35"
+        }
+    ],
+    "revision_created": [
+        {
+            "value": "2026-12-27T02:24:20+00:00"
+        }
+    ],
+    "revision_user": [],
+    "revision_log_message": [],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "4cf17172-8f59-4b81-8a15-43daa951c8ae"
+        }
+    ],
+    "name": [
+        {
+            "value": "commerce-frontend.webp"
+        }
+    ],
+    "thumbnail": [
+        {
+            "alt": "Commerce Kickstart store front page rendered by Druxt",
+            "title": null,
+            "width": 2560,
+            "height": 1440,
+            "target_type": "file",
+            "target_uuid": "ce4ab44f-f9cd-41de-b3f6-0848c0143abf"
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-27T02:24:20+00:00"
+        }
+    ],
+    "changed": [
+        {
+            "value": "2026-12-27T02:24:20+00:00"
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "path": [
+        {
+            "alias": null,
+            "pid": null,
+            "langcode": "en"
+        }
+    ],
+    "field_media_image": [
+        {
+            "alt": "Commerce Kickstart store front page rendered by Druxt",
+            "title": null,
+            "width": 2560,
+            "height": 1440,
+            "target_type": "file",
+            "target_uuid": "ce4ab44f-f9cd-41de-b3f6-0848c0143abf"
+        }
+    ]
+}

@@ -1,0 +1,54 @@
+{
+    "uuid": [
+        {
+            "value": "47f49ecd-376c-4245-8ee6-e2676602c987"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "4cf17172-8f59-4b81-8a15-43daa951c8ae"
+        }
+    ],
+    "filename": [
+        {
+            "value": "commerce-github.webp"
+        }
+    ],
+    "uri": [
+        {
+            "value": "public:\/\/2026-12\/commerce-github.webp",
+            "url": "\/sites\/default\/files\/2026-12\/commerce-github.webp"
+        }
+    ],
+    "filemime": [
+        {
+            "value": "image\/webp"
+        }
+    ],
+    "filesize": [
+        {
+            "value": 144408
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-27T02:24:20+00:00"
+        }
+    ],
+    "changed": [
+        {
+            "value": "2026-12-27T02:24:20+00:00"
+        }
+    ]
+}

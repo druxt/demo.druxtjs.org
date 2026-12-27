@@ -1,0 +1,58 @@
+{
+    "uuid": [
+        {
+            "value": "3639c4cf-ae9f-4e84-895b-f7b82c19d4de"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "link",
+            "target_type": "paragraphs_type",
+            "target_uuid": "8978331b-0f0a-4937-9904-72ec4137662c"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-27T02:24:20+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": []
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_link": [
+        {
+            "uri": "https:\/\/commerce.demo.druxtjs.org",
+            "resolvable_uri": "https:\/\/commerce.demo.druxtjs.org",
+            "title": "Frontend",
+            "options": []
+        }
+    ],
+    "field_media": [
+        {
+            "target_type": "media",
+            "target_uuid": "ac75725d-66f6-4360-9631-afb84c38994e"
+        }
+    ]
+}
