@@ -45,7 +45,7 @@
     "field_link": [
         {
             "uri": "https://storybook.umami.demo.druxtjs.org",
-            "title": "Storybook",
+            "title": "Umami Storybook",
             "options": {
                 "attributes": []
             }

@@ -31,6 +31,8 @@ Changes to this site are recorded here. The format is
 
 - Drupal 11, with the configuration and content re-exported from it. The
   Drupal 9.4 site and the core patch it needed are gone.
+- The title, description and heading say what the page has, and each demo link
+  names what it opens. The site's Netlify address redirects to this one.
 - The front end installs with npm. The unused `yarn.lock` is gone.
 - The GitHub workflow runs on every pull request, whatever it targets.
 - An example runs in a pane wider and taller than before, where the window has

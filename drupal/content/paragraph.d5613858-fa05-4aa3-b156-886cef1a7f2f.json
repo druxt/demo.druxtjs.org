@@ -45,7 +45,7 @@
     "field_link": [
         {
             "uri": "https://storybook.druxtjs.org",
-            "title": "Storybook",
+            "title": "Druxt Storybook",
             "options": {
                 "attributes": []
             }

@@ -1,0 +1,3 @@
+# Netlify serves the live build at its own address too. One address for the
+# site keeps search engines from listing both.
+https://druxtjs-org-demo.netlify.app/* https://demo.druxtjs.org/:splat 301!

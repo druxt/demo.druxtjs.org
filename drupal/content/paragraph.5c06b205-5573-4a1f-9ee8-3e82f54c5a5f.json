@@ -45,7 +45,7 @@
     "field_link": [
         {
             "uri": "https://github.com/druxt/umami.demo.druxtjs.org",
-            "title": "Source code",
+            "title": "Umami source code",
             "options": {
                 "attributes": []
             }
