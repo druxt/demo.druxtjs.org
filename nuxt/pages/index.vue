@@ -128,6 +128,11 @@
                     v-text="entity.attributes.field_link.title"
                   />
                   <span
+                    v-if="entity.attributes.field_description"
+                    class="text-ink-muted"
+                    v-text="entity.attributes.field_description"
+                  />
+                  <span
                     class="inline-flex w-fit items-center rounded-md bg-brand-green px-4 py-2 text-sm font-semibold text-ink-deep group-hover:bg-brand-green-hi"
                   >
                     Open the demo

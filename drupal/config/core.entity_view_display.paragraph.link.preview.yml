@@ -4,6 +4,7 @@ status: false
 dependencies:
   config:
     - core.entity_view_mode.paragraph.preview
+    - field.field.paragraph.link.field_description
     - field.field.paragraph.link.field_link
     - field.field.paragraph.link.field_media
     - paragraphs.paragraphs_type.link
@@ -35,4 +36,5 @@ content:
     third_party_settings: {  }
     weight: 1
     region: content
-hidden: {  }
+hidden:
+  field_description: true

@@ -54,5 +54,10 @@
             "target_type": "media",
             "target_uuid": "03996596-c444-4313-be46-fb3eee01f52d"
         }
+    ],
+    "field_description": [
+        {
+            "value": "Two people, one cart. When one of you adds an item, it appears on the other\u2019s screen with the name of who added it."
+        }
     ]
 }
