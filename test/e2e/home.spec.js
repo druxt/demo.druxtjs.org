@@ -20,21 +20,6 @@ test.describe('the front page', () => {
     await expect(demo).toHaveAttribute('rel', /noopener/)
   })
 
-  test('says what it is to a search engine', async ({ page }) => {
-    await page.goto('/')
-    await expect(page).toHaveTitle('Decoupled Drupal demos with Nuxt - DruxtJS')
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Drupal demos')
-    const description = await page.locator('meta[name="description"]').getAttribute('content')
-    expect(description.length).toBeLessThanOrEqual(155)
-  })
-
-  test('names every demo link for what it opens', async ({ page }) => {
-    await page.goto('/')
-    const tiles = await page.getByRole('group').getByRole('link').allInnerTexts()
-    expect(tiles.length).toBeGreaterThan(0)
-    expect(new Set(tiles).size).toBe(tiles.length)
-  })
-
   test('runs an example in the page', async ({ page, isMobile }) => {
     test.skip(isMobile, 'a phone opens StackBlitz in a tab')
     // The page is what is under test, so StackBlitz answers nothing.
@@ -59,6 +44,21 @@ test.describe('the front page', () => {
     await expect(page.getByRole('dialog')).toHaveCount(0)
     await page.getByRole('button', { name: 'Stop' }).click()
     await expect(page.locator('iframe')).toHaveCount(0)
+  })
+
+  test('says what it is to a search engine', async ({ page }) => {
+    await page.goto('/')
+    await expect(page).toHaveTitle('Decoupled Drupal demos with Nuxt - DruxtJS')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Drupal demos')
+    const description = await page.locator('meta[name="description"]').getAttribute('content')
+    expect(description.length).toBeLessThanOrEqual(155)
+  })
+
+  test('names every demo link for what it opens', async ({ page }) => {
+    await page.goto('/')
+    const tiles = await page.getByRole('group').getByRole('link').allInnerTexts()
+    expect(tiles.length).toBeGreaterThan(0)
+    expect(new Set(tiles).size).toBe(tiles.length)
   })
 
   test('matches the committed baseline @visual', async ({ page }) => {
