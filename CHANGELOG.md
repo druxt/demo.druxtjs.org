@@ -36,6 +36,12 @@ Changes to this site are recorded here. The format is
 - An example runs in a pane wider and taller than before, where the window has
   the room. A running one can fill the window, and has a button to stop it.
 
+### Fixed
+
+- A page that can't be generated fails the build. It could go live empty before.
+- The build waits longer for GitHub to serve the examples list, and no longer
+  reads the Commerce example's details from there.
+
 ### Removed
 
 - Gitpod. The dev container replaces it.

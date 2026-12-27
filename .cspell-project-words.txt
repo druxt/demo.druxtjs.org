@@ -8,6 +8,7 @@ automerge
 behaviour
 bmewburn
 bootstrapvue
+Centarro
 cloudflared
 cobertura
 Codespaces

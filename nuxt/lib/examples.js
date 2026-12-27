@@ -7,23 +7,38 @@
 const REGISTRY =
   'https://raw.githubusercontent.com/druxt/druxt-examples/1.0.x/registry.json'
 
-/** Commerce's own entry, for as long as the registry does not list it. */
-const COMMERCE =
-  'https://raw.githubusercontent.com/druxt/druxt-example-commerce/1.0.x/example.json'
+/**
+ * Commerce's own entry, for as long as the registry does not list it. A copy,
+ * because GitHub refused builds this file while it served them the registry.
+ */
+const COMMERCE = {
+  name: 'commerce',
+  title: 'Commerce',
+  description:
+    "Centarro's Commerce Kickstart shop on Nuxt 2: a catalogue, product pages, a cart and checkout, a blog, and one cart shared live between screens, with a Drupal backend to run it against, styled with UnoCSS.",
+  posterWide:
+    'https://raw.githubusercontent.com/druxt/druxt-example-commerce/1.0.x/docs/poster-wide.webp',
+  stackblitz: {
+    repo: 'druxt/druxt-example-commerce',
+    branch: '1.0.x',
+    file: 'nuxt/components/druxt/entity/product/physical/Full.vue',
+    view: 'both',
+  },
+}
 
 /** Narrower than this, in CSS pixels, an editor beside a preview has no room. */
 const EMBED_WIDTH = 768
 
 /**
- * A GET that asks three times. GitHub now and then answers 503 for a moment,
- * and that alone should not fail a build.
+ * A GET that asks five times. GitHub now and then answers 503 for a while, and
+ * that alone should not fail a build.
  *
  * @param {function} get - `async (url) => data`.
  * @param {number} wait - Milliseconds before the second time, doubled after.
  * @returns {function} The same, more patient.
  */
 const patient = (get, wait) => async (url) => {
-  for (let left = 2, pause = wait; ; left--, pause *= 2) {
+  for (let left = 4, pause = wait; ; left--, pause *= 2) {
     try {
       return await get(url)
     } catch (error) {
@@ -47,11 +62,8 @@ async function readExamples(get, { wait = 5000 } = {}) {
   const listed = [...((lines[0] || {}).examples || [])]
   if (!listed.length)
     throw new Error(`examples: no examples came back from ${REGISTRY}`)
-  if (!listed.some(({ name }) => name === 'commerce')) {
-    const commerce = await ask(COMMERCE)
-    const posterWide = new URL(commerce.posterWide, COMMERCE).href
-    listed.splice(1, 0, { ...commerce, posterWide })
-  }
+  if (!listed.some(({ name }) => name === COMMERCE.name))
+    listed.splice(1, 0, COMMERCE)
   return listed
     .filter((example) => example.stackblitz)
     .map(({ name, title, description, posterWide, stackblitz }) => ({
@@ -116,7 +128,6 @@ const canEmbed = (win) =>
   )
 
 module.exports = {
-  COMMERCE,
   REGISTRY,
   canEmbed,
   embedUrl,
