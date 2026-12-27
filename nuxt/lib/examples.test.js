@@ -1,13 +1,6 @@
 /* global describe, expect, test */
 
-import {
-  COMMERCE,
-  REGISTRY,
-  canEmbed,
-  embedUrl,
-  openUrl,
-  readExamples,
-} from './examples'
+import { REGISTRY, canEmbed, embedUrl, openUrl, readExamples } from './examples'
 
 const example = (over = {}) => ({
   name: 'haven',
@@ -24,15 +17,13 @@ const example = (over = {}) => ({
   ...over,
 })
 
-// Commerce as its own repository describes it, with a path for its picture.
-const commerce = example({
-  name: 'commerce',
-  title: 'Commerce',
-  posterWide: 'docs/poster-wide.webp',
-})
+const commerce = example({ name: 'commerce', title: 'Commerce' })
 
-/** Answers for the registry's lines, and for Commerce's own file. */
-const answers = (lines) => (url) => (url === COMMERCE ? commerce : { lines })
+/** Answers for the registry's lines, and for nothing else. */
+const answers = (lines) => (url) => {
+  if (url !== REGISTRY) throw new Error(`asked for ${url}`)
+  return { lines }
+}
 
 describe('readExamples', () => {
   test('adds Commerce after the first while the registry has none', async () => {
@@ -40,6 +31,9 @@ describe('readExamples', () => {
       answers([{ examples: [example(), example({ name: 'vue' })] }])
     )
     expect(examples.map((e) => e.name)).toEqual(['haven', 'commerce', 'vue'])
+    expect(examples[1].source).toBe(
+      'https://github.com/druxt/druxt-example-commerce'
+    )
     expect(examples[1].poster).toBe(
       'https://raw.githubusercontent.com/druxt/druxt-example-commerce/1.0.x/docs/poster-wide.webp'
     )
@@ -81,11 +75,11 @@ describe('readExamples', () => {
     }
 
     test('asks again', async () => {
-      expect(await readExamples(failing(2), { wait: 0 })).toHaveLength(2)
+      expect(await readExamples(failing(4), { wait: 0 })).toHaveLength(2)
     })
 
-    test('gives up after three times, and names what it asked for', async () => {
-      await expect(readExamples(failing(3), { wait: 0 })).rejects.toThrow(
+    test('gives up after five times, and names what it asked for', async () => {
+      await expect(readExamples(failing(5), { wait: 0 })).rejects.toThrow(
         `examples: ${REGISTRY}: status code 503`
       )
     })
