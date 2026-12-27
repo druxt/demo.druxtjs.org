@@ -121,6 +121,50 @@
         "paragraph.5c06b205-5573-4a1f-9ee8-3e82f54c5a5f"
     ],
     "node.9d00f95f-05cd-4e81-8afe-6da28bd19bc9": [
+        "user.4cf17172-8f59-4b81-8a15-43daa951c8ae",
+        "paragraph.12f6c344-3e76-4b67-99b9-52bd8da2475c",
+        "paragraph.3639c4cf-ae9f-4e84-895b-f7b82c19d4de",
+        "paragraph.fc7ab7d6-da8f-4b99-81b3-d1b1999b2ccf",
+        "paragraph.37cde79b-15b1-4a1a-b3cb-1f2f11dc1e1b"
+    ],
+    "file.6c360d10-8d1b-4c20-aae3-bfef7946eb5d": [
         "user.4cf17172-8f59-4b81-8a15-43daa951c8ae"
+    ],
+    "media.4361f774-aa63-49a8-8f5c-10ac0b319bdd": [
+        "user.4cf17172-8f59-4b81-8a15-43daa951c8ae",
+        "file.6c360d10-8d1b-4c20-aae3-bfef7946eb5d"
+    ],
+    "paragraph.12f6c344-3e76-4b67-99b9-52bd8da2475c": [
+        "media.4361f774-aa63-49a8-8f5c-10ac0b319bdd"
+    ],
+    "file.ce4ab44f-f9cd-41de-b3f6-0848c0143abf": [
+        "user.4cf17172-8f59-4b81-8a15-43daa951c8ae"
+    ],
+    "media.ac75725d-66f6-4360-9631-afb84c38994e": [
+        "user.4cf17172-8f59-4b81-8a15-43daa951c8ae",
+        "file.ce4ab44f-f9cd-41de-b3f6-0848c0143abf"
+    ],
+    "paragraph.3639c4cf-ae9f-4e84-895b-f7b82c19d4de": [
+        "media.ac75725d-66f6-4360-9631-afb84c38994e"
+    ],
+    "file.ae11583c-faf0-4218-99bf-6671a9778da4": [
+        "user.4cf17172-8f59-4b81-8a15-43daa951c8ae"
+    ],
+    "media.4279416c-1601-478b-b0da-382bce86dbae": [
+        "user.4cf17172-8f59-4b81-8a15-43daa951c8ae",
+        "file.ae11583c-faf0-4218-99bf-6671a9778da4"
+    ],
+    "paragraph.fc7ab7d6-da8f-4b99-81b3-d1b1999b2ccf": [
+        "media.4279416c-1601-478b-b0da-382bce86dbae"
+    ],
+    "file.47f49ecd-376c-4245-8ee6-e2676602c987": [
+        "user.4cf17172-8f59-4b81-8a15-43daa951c8ae"
+    ],
+    "media.4704e6db-4055-437e-82fc-e2a216e07de7": [
+        "user.4cf17172-8f59-4b81-8a15-43daa951c8ae",
+        "file.47f49ecd-376c-4245-8ee6-e2676602c987"
+    ],
+    "paragraph.37cde79b-15b1-4a1a-b3cb-1f2f11dc1e1b": [
+        "media.4704e6db-4055-437e-82fc-e2a216e07de7"
     ]
 }

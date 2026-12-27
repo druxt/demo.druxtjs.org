@@ -1,0 +1,58 @@
+{
+    "uuid": [
+        {
+            "value": "37cde79b-15b1-4a1a-b3cb-1f2f11dc1e1b"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "link",
+            "target_type": "paragraphs_type",
+            "target_uuid": "8978331b-0f0a-4937-9904-72ec4137662c"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-27T02:24:20+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": []
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_link": [
+        {
+            "uri": "https:\/\/github.com\/druxt\/druxt-example-commerce",
+            "resolvable_uri": "https:\/\/github.com\/druxt\/druxt-example-commerce",
+            "title": "Source code",
+            "options": []
+        }
+    ],
+    "field_media": [
+        {
+            "target_type": "media",
+            "target_uuid": "4704e6db-4055-437e-82fc-e2a216e07de7"
+        }
+    ]
+}

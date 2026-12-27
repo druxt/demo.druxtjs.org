@@ -1,0 +1,89 @@
+{
+    "uuid": [
+        {
+            "value": "4361f774-aa63-49a8-8f5c-10ac0b319bdd"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "bundle": [
+        {
+            "target_id": "image",
+            "target_type": "media_type",
+            "target_uuid": "dc800171-04a8-44b1-8442-95e7d7782a35"
+        }
+    ],
+    "revision_created": [
+        {
+            "value": "2026-12-27T02:24:20+00:00"
+        }
+    ],
+    "revision_user": [],
+    "revision_log_message": [],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "4cf17172-8f59-4b81-8a15-43daa951c8ae"
+        }
+    ],
+    "name": [
+        {
+            "value": "commerce-catalogue.webp"
+        }
+    ],
+    "thumbnail": [
+        {
+            "alt": "The store\u2019s catalogue: products in a grid beside filters for category, price and brand",
+            "title": null,
+            "width": 2560,
+            "height": 1440,
+            "target_type": "file",
+            "target_uuid": "6c360d10-8d1b-4c20-aae3-bfef7946eb5d"
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-27T02:24:20+00:00"
+        }
+    ],
+    "changed": [
+        {
+            "value": "2026-12-27T02:24:20+00:00"
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "path": [
+        {
+            "alias": null,
+            "pid": null,
+            "langcode": "en"
+        }
+    ],
+    "field_media_image": [
+        {
+            "alt": "The store\u2019s catalogue: products in a grid beside filters for category, price and brand",
+            "title": null,
+            "width": 2560,
+            "height": 1440,
+            "target_type": "file",
+            "target_uuid": "6c360d10-8d1b-4c20-aae3-bfef7946eb5d"
+        }
+    ]
+}
