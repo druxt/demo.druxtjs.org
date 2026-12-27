@@ -69,10 +69,13 @@ those files on every change, so what is committed is what gets built.
 
 ## Deployment
 
-Pushes to `main` build and deploy to Netlify from
-`.github/workflows/build-test-deploy.yml`. Every pull request gets a Netlify
-deploy preview, posted as a comment. Analytics is only enabled on `main`, so
-previews and local builds never send hits to the production property.
+`.github/workflows/build-test-deploy.yml` builds the site and deploys it to
+Netlify. A push to `main` goes live. A push to `develop`, or a pull request from
+a branch in this repository, gets a deploy preview, posted as a comment. A pull
+request from a fork gets none, because it can't read the Netlify token.
+
+Analytics is only enabled on `main`, so previews and local builds never send
+hits to the production property.
 
 ## Contributing
 
