@@ -21,8 +21,8 @@ Changes to this site are recorded here. The format is
   manual pipeline job.
 - A dev container for VS Code, Codespaces and DevPod.
 - Brand styling, analytics and share metadata on the front page.
-- The Commerce Kickstart demo, with links to its catalogue, store, blog and
-  source code.
+- The Commerce Kickstart demo, led by Shop together, with links to its
+  catalogue, store, blog and source code.
 - The Druxt examples, which run on StackBlitz: in the page in a Chromium
   browser, and in a new tab anywhere else.
 

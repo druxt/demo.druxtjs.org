@@ -1,0 +1,54 @@
+{
+    "uuid": [
+        {
+            "value": "82a36981-64fa-4c17-9f1b-76e1fa2b499e"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "4cf17172-8f59-4b81-8a15-43daa951c8ae"
+        }
+    ],
+    "filename": [
+        {
+            "value": "commerce-together.webp"
+        }
+    ],
+    "uri": [
+        {
+            "value": "public:\/\/2026-12\/commerce-together.webp",
+            "url": "\/sites\/default\/files\/2026-12\/commerce-together.webp"
+        }
+    ],
+    "filemime": [
+        {
+            "value": "image\/webp"
+        }
+    ],
+    "filesize": [
+        {
+            "value": 47916
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-27T07:24:08+00:00"
+        }
+    ],
+    "changed": [
+        {
+            "value": "2026-12-27T07:24:08+00:00"
+        }
+    ]
+}

@@ -1,0 +1,89 @@
+{
+    "uuid": [
+        {
+            "value": "03996596-c444-4313-be46-fb3eee01f52d"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "bundle": [
+        {
+            "target_id": "image",
+            "target_type": "media_type",
+            "target_uuid": "dc800171-04a8-44b1-8442-95e7d7782a35"
+        }
+    ],
+    "revision_created": [
+        {
+            "value": "2026-12-27T07:24:08+00:00"
+        }
+    ],
+    "revision_user": [],
+    "revision_log_message": [],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "4cf17172-8f59-4b81-8a15-43daa951c8ae"
+        }
+    ],
+    "name": [
+        {
+            "value": "commerce-together.webp"
+        }
+    ],
+    "thumbnail": [
+        {
+            "alt": "A shared cart, with an item another shopper has just added",
+            "title": null,
+            "width": 1920,
+            "height": 1200,
+            "target_type": "file",
+            "target_uuid": "82a36981-64fa-4c17-9f1b-76e1fa2b499e"
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-27T07:24:08+00:00"
+        }
+    ],
+    "changed": [
+        {
+            "value": "2026-12-27T07:24:08+00:00"
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "path": [
+        {
+            "alias": null,
+            "pid": null,
+            "langcode": "en"
+        }
+    ],
+    "field_media_image": [
+        {
+            "alt": "A shared cart, with an item another shopper has just added",
+            "title": null,
+            "width": 1920,
+            "height": 1200,
+            "target_type": "file",
+            "target_uuid": "82a36981-64fa-4c17-9f1b-76e1fa2b499e"
+        }
+    ]
+}
