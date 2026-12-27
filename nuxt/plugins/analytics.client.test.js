@@ -1,10 +1,13 @@
 /* global afterEach, describe, expect, jest, test */
 
 import plugin from './analytics.client.js'
+import * as analytics from '~/lib/analytics'
 
-function install() {
+jest.mock('~/lib/analytics')
+
+function install($config = {}) {
   const injected = {}
-  plugin({}, (name, fn) => {
+  plugin({ $config }, (name, fn) => {
     injected[name] = fn
   })
   return injected.track
@@ -43,5 +46,21 @@ describe('$track', () => {
       throw new Error('blocked')
     }
     expect(() => install()('demo_click')).not.toThrow()
+  })
+})
+
+describe('on load', () => {
+  test.each([
+    ['starts for an earlier yes', true, true, 'granted', 1],
+    ['waits for an answer', true, true, null, 0],
+    ['respects a no', true, true, 'denied', 0],
+    ['stays off a host that is not measured', true, false, 'granted', 0],
+    ['stays off a build with no analytics', false, true, 'granted', 0],
+  ])('%s', (_, enabled, can, answer, starts) => {
+    jest.clearAllMocks()
+    analytics.canMeasure.mockReturnValue(can)
+    analytics.readConsent.mockReturnValue(answer)
+    install({ analytics: enabled })
+    expect(analytics.start).toHaveBeenCalledTimes(starts)
   })
 })

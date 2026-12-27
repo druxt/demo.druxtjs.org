@@ -229,6 +229,18 @@
             href="https://www.drupal.org/project/druxt"
             >Drupal.org</a
           >
+          <a
+            class="border-b border-ink-rule hover:text-ink-text"
+            href="https://druxtjs.org/privacy"
+            >Privacy</a
+          >
+          <button
+            class="border-b border-ink-rule hover:text-ink-text"
+            type="button"
+            @click="$nuxt.$emit('consent:open')"
+          >
+            Cookie settings
+          </button>
         </footer>
       </div>
     </template>

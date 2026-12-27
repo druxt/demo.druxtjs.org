@@ -22,25 +22,10 @@ const baseUrl =
   readDotenvBaseUrl() ||
   'http://druxtjs-org-demo.ddev.site'
 
-// GA4. Same approach as the docs site: a plain gtag.js snippet rather than a
-// module, because @nuxtjs/google-analytics only ever spoke the Universal
-// Analytics protocol (dead since July 2023, so it silently collected nothing)
-// and its Nuxt 3 replacement nuxt-gtag needs @nuxt/kit, which cannot run on
-// this frozen Nuxt 2 stack.
-const GA_MEASUREMENT_ID = 'G-Y1ZRHGDGSD'
-
-// The id is interpolated into an inline script; the shape assertion keeps any
-// other character class off the page.
-if (!/^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID)) {
-  throw new Error('GA_MEASUREMENT_ID must match G-[A-Z0-9]+')
-}
-
-// The docs site gates analytics on LAGOON_ENVIRONMENT_TYPE. That does not
-// exist here: this site builds in GitHub Actions and deploys to Netlify, so
-// neither Lagoon's nor Netlify's own CONTEXT variable is set at build time.
 // The workflow sets ANALYTICS_ENABLED only for main, so deploy previews and
-// local builds never send hits into the real property.
-const analyticsEnabled = process.env.ANALYTICS_ENABLED === 'true'
+// local builds never ask for consent or send anything. lib/analytics.js loads
+// the tag, once a visitor allows it.
+const analytics = process.env.ANALYTICS_ENABLED === 'true'
 
 const {
   SITE_ORIGIN,
@@ -155,24 +140,10 @@ export default {
           },
         },
       },
-      ...(analyticsEnabled
-        ? [
-            {
-              hid: 'ga-src',
-              src: `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`,
-              async: true,
-            },
-            {
-              hid: 'ga-init',
-              innerHTML: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}',{site_section:'demos'});`,
-            },
-          ]
-        : []),
     ],
-    __dangerouslyDisableSanitizersByTagID: {
-      ...(analyticsEnabled ? { 'ga-init': ['innerHTML'] } : {}),
-    },
   },
+
+  publicRuntimeConfig: { analytics },
 
   // Global CSS: https://go.nuxtjs.dev/config-css
   css: [],
