@@ -114,4 +114,70 @@ describe('ExampleRunner', () => {
     await pick(1).trigger('click')
     expect(wrapper.find('iframe').exists()).toBe(false)
   })
+
+  describe('while an example runs', () => {
+    const button = (name) =>
+      wrapper.findAll('button').wrappers.find((b) => b.text() === name)
+    const dialog = () => wrapper.find('[role="dialog"]')
+
+    beforeEach(async () => {
+      canEmbed.mockReturnValue(true)
+      wrapper.destroy()
+      wrapper = shallowMount(ExampleRunner, {
+        attachTo: document.body,
+        propsData: { examples: [example('umami', ''), example('vue', '')] },
+        mocks: { $track: track },
+        stubs: ['NuxtImg'],
+      })
+      expect(button('Full window')).toBeUndefined()
+      await run().trigger('click')
+    })
+
+    test('says it is loading until StackBlitz answers', async () => {
+      expect(wrapper.find('[role="status"]').text()).toBe('Loading')
+      await wrapper.find('iframe').trigger('load')
+      expect(wrapper.find('[role="status"]').text()).toBe('Open in StackBlitz')
+    })
+
+    test('stops, and shows the way to run it again', async () => {
+      await button('Stop').trigger('click')
+      expect(wrapper.find('iframe').exists()).toBe(false)
+      expect(document.activeElement).toBe(run().element)
+    })
+
+    test('fills the window and goes back, in the same frame', async () => {
+      const frame = wrapper.find('iframe').element
+      await button('Full window').trigger('click')
+      await wrapper.vm.$nextTick()
+      expect(dialog().attributes('aria-label')).toBe('UMAMI')
+      expect(document.activeElement).toBe(button('Close').element)
+      expect(document.documentElement.style.overflow).toBe('hidden')
+      expect(wrapper.find('iframe').element).toBe(frame)
+
+      await button('Close').trigger('click')
+      await wrapper.vm.$nextTick()
+      expect(dialog().exists()).toBe(false)
+      expect(document.activeElement).toBe(button('Full window').element)
+      expect(document.documentElement.style.overflow).toBe('')
+      expect(wrapper.find('iframe').element).toBe(frame)
+    })
+
+    test('leaves the full window on Escape, and keeps the focus in it until then', async () => {
+      await button('Full window').trigger('click')
+      await wrapper.vm.$nextTick()
+      pick(0).element.focus()
+      expect(document.activeElement).toBe(button('Close').element)
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+      await wrapper.vm.$nextTick()
+      expect(dialog().exists()).toBe(false)
+      pick(0).element.focus()
+      expect(document.activeElement).toBe(pick(0).element)
+    })
+
+    test('lets the page scroll again when it goes away in the full window', async () => {
+      await button('Full window').trigger('click')
+      wrapper.destroy()
+      expect(document.documentElement.style.overflow).toBe('')
+    })
+  })
 })

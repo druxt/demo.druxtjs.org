@@ -35,6 +35,15 @@ test.describe('the front page', () => {
     const pane = await page.locator('iframe').boundingBox()
     expect(pane.width).toBeGreaterThan(text.width + 200)
     expect(await page.evaluate('document.documentElement.scrollWidth <= innerWidth')).toBe(true)
+
+    await page.getByRole('button', { name: 'Full window' }).click()
+    const full = await page.getByRole('dialog', { name: 'Drupal CMS Haven' }).boundingBox()
+    expect(full.width).toBeGreaterThan(pane.width)
+    expect(full.height).toBeGreaterThan(pane.height)
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await page.getByRole('button', { name: 'Stop' }).click()
+    await expect(page.locator('iframe')).toHaveCount(0)
   })
 
   test('matches the committed baseline @visual', async ({ page }) => {
