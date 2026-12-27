@@ -32,6 +32,8 @@ Changes to this site are recorded here. The format is
   Drupal 9.4 site and the core patch it needed are gone.
 - The front end installs with npm. The unused `yarn.lock` is gone.
 - The GitHub workflow runs on every pull request, whatever it targets.
+- The title, description and heading say what the page has, and each demo link
+  names what it opens. The site's Netlify address redirects to this one.
 - An example runs in a pane wider and taller than before, where the window has
   the room. A running one can fill the window, and has a button to stop it.
 

@@ -35,12 +35,12 @@
           <p
             class="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-brand-teal"
           >
-            Live demos
+            Drupal and Nuxt
           </p>
           <h1
             class="mb-4 text-3xl font-bold leading-tight tracking-tight sm:text-5xl"
           >
-            Real Drupal sites,<br />decoupled with
+            Live Drupal demos,<br />decoupled with
             <span class="text-brand-green">Druxt</span>
           </h1>
           <p class="mx-auto mb-8 max-w-xl text-lg text-ink-muted">

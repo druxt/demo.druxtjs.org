@@ -45,7 +45,7 @@
     "field_link": [
         {
             "uri": "https://github.com/druxt/druxtjs.org",
-            "title": "Source code",
+            "title": "Docs source code",
             "options": {
                 "attributes": []
             }

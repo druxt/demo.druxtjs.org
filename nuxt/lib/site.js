@@ -7,9 +7,9 @@
 const site = {
   SITE_ORIGIN: process.env.SITE_ORIGIN || 'https://demo.druxtjs.org',
   SITE_NAME: 'DruxtJS',
-  SITE_TITLE: 'Decoupled Drupal demos - DruxtJS',
+  SITE_TITLE: 'Decoupled Drupal demos with Nuxt - DruxtJS',
   SITE_DESCRIPTION:
-    'Live demos of decoupled Drupal: a Drupal backend serving JSON:API and a Nuxt frontend rendering it with Druxt. Each one is open source and runs from a public repository you can read, fork and run yourself.',
+    'Try live decoupled Drupal demos: a Commerce store, a food magazine and a docs site. Each pairs a Drupal backend with an open source Nuxt frontend.',
   TWITTER_HANDLE: '@DruxtJS',
 }
 
