@@ -92,4 +92,11 @@ const canEmbed = (win) =>
       )
   )
 
-module.exports = { COMMERCE, REGISTRY, canEmbed, embedUrl, openUrl, readExamples }
+module.exports = {
+  COMMERCE,
+  REGISTRY,
+  canEmbed,
+  embedUrl,
+  openUrl,
+  readExamples,
+}

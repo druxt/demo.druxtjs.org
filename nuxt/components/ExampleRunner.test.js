@@ -15,7 +15,12 @@ const example = (name, poster) => ({
   description: `About ${name}.`,
   poster,
   source: `https://github.com/druxt/${name}`,
-  stackblitz: { repo: `druxt/${name}`, branch: '1.0.x', file: 'a.js', view: 'both' },
+  stackblitz: {
+    repo: `druxt/${name}`,
+    branch: '1.0.x',
+    file: 'a.js',
+    view: 'both',
+  },
 })
 
 describe('ExampleRunner', () => {
@@ -24,7 +29,9 @@ describe('ExampleRunner', () => {
   beforeEach(() => {
     track = jest.fn()
     wrapper = shallowMount(ExampleRunner, {
-      propsData: { examples: [example('umami', 'https://x/p.webp'), example('nodejs', '')] },
+      propsData: {
+        examples: [example('umami', 'https://x/p.webp'), example('nodejs', '')],
+      },
       mocks: { $track: track },
       stubs: ['NuxtImg'],
     })
@@ -36,7 +43,9 @@ describe('ExampleRunner', () => {
 
   test('starts on the first example, with a link that works without JavaScript', () => {
     expect(wrapper.find('h3').text()).toBe('UMAMI')
-    expect(run().attributes('href')).toContain('stackblitz.com/github/druxt/umami')
+    expect(run().attributes('href')).toContain(
+      'stackblitz.com/github/druxt/umami'
+    )
     expect(wrapper.find('iframe').exists()).toBe(false)
   })
 
@@ -57,7 +66,10 @@ describe('ExampleRunner', () => {
     const frame = wrapper.find('iframe')
     expect(frame.attributes('src')).toContain('embed=1')
     expect(frame.attributes('title')).toBe('UMAMI on StackBlitz')
-    expect(track).toHaveBeenCalledWith('example_run', { example: 'umami', where: 'page' })
+    expect(track).toHaveBeenCalledWith('example_run', {
+      example: 'umami',
+      where: 'page',
+    })
   })
 
   test('leaves the link to open StackBlitz where it cannot', async () => {
@@ -67,7 +79,10 @@ describe('ExampleRunner', () => {
     await wrapper.vm.$nextTick()
     expect(event.defaultPrevented).toBe(false)
     expect(wrapper.find('iframe').exists()).toBe(false)
-    expect(track).toHaveBeenCalledWith('example_run', { example: 'umami', where: 'tab' })
+    expect(track).toHaveBeenCalledWith('example_run', {
+      example: 'umami',
+      where: 'tab',
+    })
   })
 
   test('stops a running example when another is picked, and keeps it when it is picked again', async () => {

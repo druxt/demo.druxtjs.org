@@ -32,7 +32,7 @@ const commerce = example({
 })
 
 /** Answers for the registry's lines, and for Commerce's own file. */
-const answers = (lines) => (url) => url === COMMERCE ? commerce : { lines }
+const answers = (lines) => (url) => (url === COMMERCE ? commerce : { lines })
 
 describe('readExamples', () => {
   test('adds Commerce after the first while the registry has none', async () => {

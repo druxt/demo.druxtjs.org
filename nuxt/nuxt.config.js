@@ -188,7 +188,10 @@ export default {
     '~/modules/seo-files',
     '@nuxtjs/eslint-module',
     '@nuxt/postcss8',
-    ['@nuxt/image', { domains: [baseUrl, 'https://raw.githubusercontent.com'] }],
+    [
+      '@nuxt/image',
+      { domains: [baseUrl, 'https://raw.githubusercontent.com'] },
+    ],
     'druxt-entity',
     'druxt-views',
   ],
