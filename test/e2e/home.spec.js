@@ -20,6 +20,14 @@ test.describe('the front page', () => {
     await expect(demo).toHaveAttribute('rel', /noopener/)
   })
 
+  test('names a highlight once, and describes it', async ({ page }) => {
+    await page.goto('/')
+    const highlight = page.getByRole('link', { name: 'The thing to try' }).first()
+    await expect(highlight.getByText('Shop together', { exact: true })).toHaveCount(1)
+    await expect(highlight.getByText('Two people, one cart.')).toBeVisible()
+    await expect(highlight.getByText('Open the demo')).toBeVisible()
+  })
+
   test('runs an example in the page', async ({ page, isMobile }) => {
     test.skip(isMobile, 'a phone opens StackBlitz in a tab')
     // The page is what is under test, so StackBlitz answers nothing.

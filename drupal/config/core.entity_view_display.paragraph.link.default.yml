@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.link.field_description
     - field.field.paragraph.link.field_link
     - field.field.paragraph.link.field_media
     - image.style.thumbnail
@@ -15,6 +16,13 @@ targetEntityType: paragraph
 bundle: link
 mode: default
 content:
+  field_description:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
   field_link:
     type: link_separate
     label: hidden

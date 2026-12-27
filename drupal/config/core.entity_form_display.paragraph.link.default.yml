@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.link.field_description
     - field.field.paragraph.link.field_link
     - field.field.paragraph.link.field_media
     - paragraphs.paragraphs_type.link
@@ -14,6 +15,14 @@ targetEntityType: paragraph
 bundle: link
 mode: default
 content:
+  field_description:
+    type: string_textarea
+    weight: 2
+    region: content
+    settings:
+      rows: 3
+      placeholder: ''
+    third_party_settings: {  }
   field_link:
     type: link_default
     weight: 0
