@@ -20,6 +20,17 @@ test.describe('the front page', () => {
     await expect(demo).toHaveAttribute('rel', /noopener/)
   })
 
+  test('runs an example in the page', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'a phone opens StackBlitz in a tab')
+    // The page is what is under test, so StackBlitz answers nothing.
+    await page.route('https://stackblitz.com/**', (route) => route.fulfill({ body: '' }))
+    await page.goto('/')
+    expect(await page.evaluate('crossOriginIsolated')).toBe(true)
+    await page.getByRole('button', { name: 'Drupal CMS Haven' }).click()
+    await page.getByRole('link', { name: 'Run Drupal CMS Haven' }).click()
+    await expect(page.locator('iframe')).toHaveAttribute('src', /druxt-example-haven.*corp=1/)
+  })
+
   test('matches the committed baseline @visual', async ({ page }) => {
     await page.goto('/')
     await page.waitForLoadState('networkidle')

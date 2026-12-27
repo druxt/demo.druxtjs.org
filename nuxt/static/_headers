@@ -3,6 +3,12 @@
 /*
   Link: </llms.txt>; rel="describedby"; type="text/markdown"
 
+# StackBlitz runs an example inside this page only when the page is
+# cross-origin isolated.
+/
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+
 /llms.txt
   Content-Type: text/markdown; charset=utf-8
 

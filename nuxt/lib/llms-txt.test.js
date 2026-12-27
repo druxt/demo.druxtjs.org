@@ -61,6 +61,29 @@ describe('llms.txt', () => {
   })
 })
 
+describe('the examples in llms.txt', () => {
+  const examples = [
+    {
+      title: 'Vue',
+      description: 'A Vue app.',
+      source: 'https://github.com/druxt/druxt-example-vue',
+      stackblitz: { repo: 'druxt/druxt-example-vue', branch: '1.0.x' },
+    },
+  ]
+
+  test.each([
+    ['the index', buildLlmsTxt],
+    ['the full text', buildLlmsFullTxt],
+  ])('%s lists each with its StackBlitz address', (name, build) => {
+    const out = build(demos, site, examples)
+    expect(out).toContain('## Run one in your browser')
+    expect(out).toContain('A Vue app.')
+    expect(out).toContain(
+      'https://stackblitz.com/github/druxt/druxt-example-vue/tree/1.0.x'
+    )
+  })
+})
+
 describe('toText', () => {
   test('decodes entities in one pass, so a double escape survives', () => {
     expect(toText('&amp;lt;script&amp;gt;')).toBe('&lt;script&gt;')
