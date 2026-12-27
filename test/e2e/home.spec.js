@@ -29,6 +29,12 @@ test.describe('the front page', () => {
     await page.getByRole('button', { name: 'Drupal CMS Haven' }).click()
     await page.getByRole('link', { name: 'Run Drupal CMS Haven' }).click()
     await expect(page.locator('iframe')).toHaveAttribute('src', /druxt-example-haven.*corp=1/)
+    // An editor beside a preview needs more room than the text does, and the
+    // page still fits the window.
+    const text = await page.locator('#examples').boundingBox()
+    const pane = await page.locator('iframe').boundingBox()
+    expect(pane.width).toBeGreaterThan(text.width + 200)
+    expect(await page.evaluate('document.documentElement.scrollWidth <= innerWidth')).toBe(true)
   })
 
   test('matches the committed baseline @visual', async ({ page }) => {

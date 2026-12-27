@@ -29,8 +29,10 @@
       />
     </div>
 
+    <!-- Wider than the text where the window has room, up to 90rem: an example
+         gets about two fifths of it, beside its code. -->
     <div
-      class="overflow-hidden rounded-lg border border-ink-rule bg-ink-surface"
+      class="mx-[calc(50%_-_min(50vw_-_1.5rem,_45rem))] overflow-hidden rounded-lg border border-ink-rule bg-ink-surface"
     >
       <!-- Without credentials, a visitor's StackBlitz cookies cannot get this
            page an answer it is not allowed to frame. -->
@@ -39,12 +41,16 @@
         :key="example.name"
         :src="embed"
         :title="`${example.title} on StackBlitz`"
-        class="block h-[640px] max-h-[85vh] w-full border-0 bg-ink-shot"
+        class="block h-[720px] max-h-[85vh] w-full border-0 bg-ink-shot"
         allow="cross-origin-isolated; clipboard-write"
         credentialless
       />
-      <!-- The same shape for each, so picking another moves nothing. -->
-      <div v-else class="relative aspect-[16/9] overflow-hidden bg-ink-shot">
+      <!-- The same shape for each, and the frame's height where one can run, so
+           picking another or running it moves nothing. -->
+      <div
+        v-else
+        class="relative aspect-[16/9] overflow-hidden bg-ink-shot md:aspect-auto md:h-[720px] md:max-h-[85vh]"
+      >
         <NuxtImg
           v-if="example.poster"
           :key="example.name"
