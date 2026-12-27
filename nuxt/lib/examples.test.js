@@ -70,6 +70,14 @@ describe('readExamples', () => {
     ])
   })
 
+  test('links to the source of the project StackBlitz runs, whatever else is listed', async () => {
+    const links = { repository: 'https://example.com/elsewhere' }
+    const [haven] = await readExamples(
+      answers([{ examples: [example({ links })] }])
+    )
+    expect(haven.source).toBe('https://github.com/druxt/druxt-example-haven')
+  })
+
   test('leaves out an example StackBlitz does not run, and a poster there is none of', async () => {
     const examples = await readExamples(() => ({
       lines: [

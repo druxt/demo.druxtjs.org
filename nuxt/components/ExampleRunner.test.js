@@ -66,6 +66,7 @@ describe('ExampleRunner', () => {
     const frame = wrapper.find('iframe')
     expect(frame.attributes('src')).toContain('embed=1')
     expect(frame.attributes('title')).toBe('UMAMI on StackBlitz')
+    expect(frame.attributes('allow')).not.toContain('clipboard-read')
     expect(track).toHaveBeenCalledWith('example_run', {
       example: 'umami',
       where: 'page',
@@ -84,6 +85,26 @@ describe('ExampleRunner', () => {
       where: 'tab',
     })
   })
+
+  test.each(['ctrlKey', 'metaKey', 'shiftKey', 'altKey'])(
+    'leaves a click with %s to the browser',
+    async (key) => {
+      canEmbed.mockReturnValue(true)
+      const event = new MouseEvent('click', {
+        cancelable: true,
+        bubbles: true,
+        [key]: true,
+      })
+      run().element.dispatchEvent(event)
+      await wrapper.vm.$nextTick()
+      expect(event.defaultPrevented).toBe(false)
+      expect(wrapper.find('iframe').exists()).toBe(false)
+      expect(track).toHaveBeenCalledWith('example_run', {
+        example: 'umami',
+        where: 'tab',
+      })
+    }
+  )
 
   test('stops a running example when another is picked, and keeps it when it is picked again', async () => {
     canEmbed.mockReturnValue(true)

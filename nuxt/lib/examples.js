@@ -32,12 +32,13 @@ async function readExamples(get) {
   }
   return listed
     .filter((example) => example.stackblitz)
-    .map(({ name, title, description, posterWide, links, stackblitz }) => ({
+    .map(({ name, title, description, posterWide, stackblitz }) => ({
       name,
       title,
       description,
       poster: posterWide || '',
-      source: links.repository,
+      // The repository that runs, so the two links cannot disagree.
+      source: `https://github.com/${stackblitz.repo}`,
       stackblitz,
     }))
 }

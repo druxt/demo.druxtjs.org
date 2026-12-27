@@ -40,7 +40,7 @@
         :src="embed"
         :title="`${example.title} on StackBlitz`"
         class="block h-[640px] max-h-[85vh] w-full border-0 bg-ink-shot"
-        allow="cross-origin-isolated; clipboard-read; clipboard-write"
+        allow="cross-origin-isolated; clipboard-write"
         credentialless
       />
       <!-- The same shape for each, so picking another moves nothing. -->
@@ -125,9 +125,12 @@ export default {
     },
 
     // The link opens StackBlitz by itself, so there is nothing to do where the
-    // page cannot run the example.
+    // page cannot run the example, or where a key held down asks the browser
+    // for a tab or a window.
     run(event) {
-      const here = canEmbed(window)
+      const { altKey, ctrlKey, metaKey, shiftKey } = event
+      const held = altKey || ctrlKey || metaKey || shiftKey
+      const here = !held && canEmbed(window)
       if (here) {
         event.preventDefault()
         this.running = true
