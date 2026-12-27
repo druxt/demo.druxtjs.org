@@ -1,6 +1,7 @@
 /* global describe, expect, test */
 
 import {
+  COMMERCE,
   REGISTRY,
   canEmbed,
   embedUrl,
@@ -23,20 +24,41 @@ const example = (over = {}) => ({
   ...over,
 })
 
+// Commerce as its own repository describes it, with a path for its picture.
+const commerce = example({
+  name: 'commerce',
+  title: 'Commerce',
+  posterWide: 'docs/poster-wide.webp',
+})
+
+/** Answers for the registry's lines, and for Commerce's own file. */
+const answers = (lines) => (url) => url === COMMERCE ? commerce : { lines }
+
 describe('readExamples', () => {
+  test('adds Commerce after the first while the registry has none', async () => {
+    const examples = await readExamples(
+      answers([{ examples: [example(), example({ name: 'vue' })] }])
+    )
+    expect(examples.map((e) => e.name)).toEqual(['haven', 'commerce', 'vue'])
+    expect(examples[1].poster).toBe(
+      'https://raw.githubusercontent.com/druxt/druxt-example-commerce/1.0.x/docs/poster-wide.webp'
+    )
+  })
+
   test('reads the first line of the registry, with what the page needs', async () => {
     const asked = []
     const examples = await readExamples((url) => {
       asked.push(url)
       return {
         lines: [
-          { druxt: '1.0.x', examples: [example()] },
+          { druxt: '1.0.x', examples: [example(), commerce] },
           { druxt: '0.x', examples: [example({ name: 'old' })] },
         ],
       }
     })
     expect(asked).toEqual([REGISTRY])
-    expect(examples).toEqual([
+    expect(examples).toHaveLength(2)
+    expect(examples.slice(0, 1)).toEqual([
       {
         name: 'haven',
         title: 'Drupal CMS Haven',
@@ -55,11 +77,16 @@ describe('readExamples', () => {
           examples: [
             example({ stackblitz: undefined }),
             example({ name: 'nodejs', posterWide: undefined }),
+            commerce,
           ],
         },
       ],
     }))
-    expect(examples.map((e) => [e.name, e.poster])).toEqual([['nodejs', '']])
+    expect(examples.map((e) => [e.name, e.poster])).toContainEqual([
+      'nodejs',
+      '',
+    ])
+    expect(examples).toHaveLength(2)
   })
 
   test('fails the build when the registry lists nothing', async () => {

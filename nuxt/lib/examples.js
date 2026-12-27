@@ -7,6 +7,10 @@
 const REGISTRY =
   'https://raw.githubusercontent.com/druxt/druxt-examples/1.0.x/registry.json'
 
+/** Commerce's own entry, for as long as the registry does not list it. */
+const COMMERCE =
+  'https://raw.githubusercontent.com/druxt/druxt-example-commerce/1.0.x/example.json'
+
 /** Narrower than this, in CSS pixels, an editor beside a preview has no room. */
 const EMBED_WIDTH = 768
 
@@ -18,7 +22,15 @@ const EMBED_WIDTH = 768
  */
 async function readExamples(get) {
   const { lines } = await get(REGISTRY)
-  const examples = ((lines[0] || {}).examples || [])
+  const listed = [...((lines[0] || {}).examples || [])]
+  if (!listed.length)
+    throw new Error(`examples: no examples came back from ${REGISTRY}`)
+  if (!listed.some(({ name }) => name === 'commerce')) {
+    const commerce = await get(COMMERCE)
+    const posterWide = new URL(commerce.posterWide, COMMERCE).href
+    listed.splice(1, 0, { ...commerce, posterWide })
+  }
+  return listed
     .filter((example) => example.stackblitz)
     .map(({ name, title, description, posterWide, links, stackblitz }) => ({
       name,
@@ -28,9 +40,6 @@ async function readExamples(get) {
       source: links.repository,
       stackblitz,
     }))
-  if (!examples.length)
-    throw new Error(`examples: no examples came back from ${REGISTRY}`)
-  return examples
 }
 
 /** A project's address, with the options that have a value. */
@@ -83,4 +92,4 @@ const canEmbed = (win) =>
       )
   )
 
-module.exports = { REGISTRY, canEmbed, embedUrl, openUrl, readExamples }
+module.exports = { COMMERCE, REGISTRY, canEmbed, embedUrl, openUrl, readExamples }
