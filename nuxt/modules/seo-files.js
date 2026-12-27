@@ -16,6 +16,7 @@ export default function () {
 
   this.nuxt.hook('generate:done', async (generator) => {
     const { readDemos } = require('../lib/demos')
+    const { readExamples } = require('../lib/examples')
     const { buildLlmsTxt, buildLlmsFullTxt } = require('../lib/llms-txt')
     const { site } = require('../lib/site')
 
@@ -27,10 +28,12 @@ export default function () {
       )
     }
 
+    const examples = await readExamples(get)
+
     const dir = generator.nuxt.options.generate.dir
     const files = {
-      'llms.txt': buildLlmsTxt(demos, site),
-      'llms-full.txt': buildLlmsFullTxt(demos, site),
+      'llms.txt': buildLlmsTxt(demos, site, examples),
+      'llms-full.txt': buildLlmsFullTxt(demos, site, examples),
     }
     for (const [name, body] of Object.entries(files)) {
       await fs.promises.writeFile(path.join(dir, name), body)

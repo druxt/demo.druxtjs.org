@@ -9,7 +9,7 @@
  */
 
 import { createServer } from 'node:http'
-import { createReadStream, existsSync, statSync } from 'node:fs'
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, normalize, resolve, sep } from 'node:path'
 
 const TYPES = {
@@ -44,10 +44,29 @@ export function resolveFile(root, urlPath) {
 }
 
 /**
+ * The headers a host sends for a path, from the site's `_headers` file: a line
+ * for a path, exact or `/*`, then its headers, indented.
+ */
+export function headersFor(rules, urlPath) {
+  const path = urlPath.split('?')[0]
+  const headers = {}
+  let applies = false
+  for (const line of rules.split('\n')) {
+    if (!line.trim() || line.startsWith('#')) continue
+    const [, name, value] = line.match(/^\s+([\w-]+):\s*(.*)$/) || []
+    if (!name) applies = ['/*', path].includes(line.trim())
+    else if (applies) headers[name.toLowerCase()] = value
+  }
+  return headers
+}
+
+/**
  * Start serving root on port. Returns the server, listening.
  */
 export function serve(root, port) {
   const absoluteRoot = resolve(root)
+  const rulesFile = join(absoluteRoot, '_headers')
+  const rules = existsSync(rulesFile) ? readFileSync(rulesFile, 'utf8') : ''
   const server = createServer((request, response) => {
     const file = resolveFile(absoluteRoot, request.url || '/')
     if (!file) {
@@ -61,7 +80,10 @@ export function serve(root, port) {
       response.end('Not found\n')
       return
     }
-    response.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream' })
+    response.writeHead(200, {
+      'content-type': TYPES[extname(file)] || 'application/octet-stream',
+      ...headersFor(rules, request.url || '/'),
+    })
     createReadStream(file).pipe(response)
   })
   server.listen(port, '127.0.0.1')

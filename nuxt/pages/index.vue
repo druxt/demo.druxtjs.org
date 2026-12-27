@@ -44,7 +44,7 @@
             <span class="text-brand-green">Druxt</span>
           </h1>
           <p class="mx-auto mb-8 max-w-xl text-lg text-ink-muted">
-            Every demo below is a working Drupal backend serving JSON:API and a
+            Each live demo is a working Drupal backend serving JSON:API and a
             Nuxt frontend that renders it, deployed from a public repository you
             can read, fork and run yourself.
           </p>
@@ -199,6 +199,8 @@
           </div>
         </section>
 
+        <ExampleRunner :examples="examples" />
+
         <!-- Footer -->
         <footer
           class="flex flex-wrap gap-5 border-t border-ink-rule py-8 text-sm text-ink-muted"
@@ -234,7 +236,17 @@
 </template>
 
 <script>
+import axios from 'axios'
+import { readExamples } from '~/lib/examples'
+
 export default {
+  // Runs once, when the site is generated: the page carries the list.
+  async asyncData() {
+    return {
+      examples: await readExamples(async (url) => (await axios.get(url)).data),
+    }
+  },
+
   data: () => ({
     includes: ['field_media', 'field_media.field_media_image'],
   }),
