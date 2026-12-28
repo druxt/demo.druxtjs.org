@@ -8,6 +8,8 @@
  * Pure and side-effect free, so they can be tested without a build.
  */
 
+const { openUrl } = require('./examples')
+
 /** UTM params identifying assistant-sourced clicks. */
 const UTM = {
   utm_source: 'llms-txt',
@@ -38,6 +40,9 @@ const withUtm = (url) => {
   }
 }
 
+/** The heading of the examples' section, in both files. */
+const EXAMPLES = '## Run one in your browser'
+
 /** One `- [name](url): notes` list item. */
 const item = (title, url, notes) =>
   `- [${title}](${withUtm(url)})` + (notes ? `: ${notes}` : '')
@@ -47,9 +52,10 @@ const item = (title, url, notes) =>
  *
  * @param {object[]} demos - Projects from `readDemos`.
  * @param {object} site - SITE_ORIGIN, SITE_NAME and SITE_DESCRIPTION.
+ * @param {object[]} [examples] - Examples from `readExamples`.
  * @returns {string} The llms.txt body.
  */
-const buildLlmsTxt = (demos, site) => {
+const buildLlmsTxt = (demos, site, examples = []) => {
   const lines = [
     `# ${site.SITE_NAME} demos`,
     '',
@@ -63,6 +69,13 @@ const buildLlmsTxt = (demos, site) => {
     lines.push(`## ${demo.title}`, '')
     if (demo.summary) lines.push(demo.summary, '')
     for (const link of demo.links) lines.push(item(link.title, link.uri, ''))
+    lines.push('')
+  }
+
+  if (examples.length) {
+    lines.push(EXAMPLES, '')
+    for (const { title, description, stackblitz } of examples)
+      lines.push(item(title, openUrl(stackblitz), description))
     lines.push('')
   }
 
@@ -96,9 +109,10 @@ const buildLlmsTxt = (demos, site) => {
  *
  * @param {object[]} demos - Projects from `readDemos`.
  * @param {object} site - SITE_ORIGIN, SITE_NAME and SITE_DESCRIPTION.
+ * @param {object[]} [examples] - Examples from `readExamples`.
  * @returns {string} The llms-full.txt body.
  */
-const buildLlmsFullTxt = (demos, site) => {
+const buildLlmsFullTxt = (demos, site, examples = []) => {
   const lines = [
     `# ${site.SITE_NAME} demos`,
     '',
@@ -115,6 +129,15 @@ const buildLlmsFullTxt = (demos, site) => {
       lines.push('Links:', '')
       for (const link of demo.links) lines.push(`- ${link.title}: ${link.uri}`)
       lines.push('')
+    }
+  }
+
+  if (examples.length) {
+    lines.push(EXAMPLES, '')
+    for (const { title, description, source, stackblitz } of examples) {
+      lines.push(`### ${title}`, '', description, '')
+      lines.push(`- StackBlitz: ${openUrl(stackblitz)}`)
+      lines.push(`- Source code: ${source}`, '')
     }
   }
 

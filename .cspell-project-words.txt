@@ -4,9 +4,7 @@ anthropic
 apos
 appserver
 autobuild
-Autobuild
 automerge
-Automerge
 behaviour
 bmewburn
 bootstrapvue
@@ -17,6 +15,7 @@ colour
 commitlint
 contentacms
 corepack
+credentialless
 cweagans
 davidanson
 dbaeumer
@@ -82,6 +81,7 @@ nohup
 noopener
 nproc
 nuxt
+nuxtimg
 nuxtjs
 nvm
 nvmrc
@@ -113,6 +113,7 @@ Stanislav
 starterkit
 starterkits
 startswith
+testid
 tokenless
 tome
 trixie

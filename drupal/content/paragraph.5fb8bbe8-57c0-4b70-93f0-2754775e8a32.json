@@ -56,5 +56,10 @@
             "target_type": "media",
             "target_uuid": "f0cdbea4-d3f3-4f14-9a3c-7b44546ddfba"
         }
+    ],
+    "field_description": [
+        {
+            "value": "Pick a Druxt component, change its props and watch it render. See each request it makes to Drupal, then copy the markup into your own site."
+        }
     ]
 }

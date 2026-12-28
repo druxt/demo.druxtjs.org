@@ -1,0 +1,54 @@
+{
+    "uuid": [
+        {
+            "value": "6c360d10-8d1b-4c20-aae3-bfef7946eb5d"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "4cf17172-8f59-4b81-8a15-43daa951c8ae"
+        }
+    ],
+    "filename": [
+        {
+            "value": "commerce-catalogue.webp"
+        }
+    ],
+    "uri": [
+        {
+            "value": "public:\/\/2026-12\/commerce-catalogue.webp",
+            "url": "\/sites\/default\/files\/2026-12\/commerce-catalogue.webp"
+        }
+    ],
+    "filemime": [
+        {
+            "value": "image\/webp"
+        }
+    ],
+    "filesize": [
+        {
+            "value": 149954
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-27T02:24:20+00:00"
+        }
+    ],
+    "changed": [
+        {
+            "value": "2026-12-27T02:24:20+00:00"
+        }
+    ]
+}

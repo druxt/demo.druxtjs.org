@@ -30,7 +30,7 @@
     "revision_log": [],
     "status": [
         {
-            "value": false
+            "value": true
         }
     ],
     "uid": [
@@ -41,7 +41,7 @@
     ],
     "title": [
         {
-            "value": "Commerce kickstart"
+            "value": "Commerce Kickstart"
         }
     ],
     "created": [
@@ -51,7 +51,7 @@
     ],
     "changed": [
         {
-            "value": "2022-09-07T09:11:22+00:00"
+            "value": "2026-12-27T07:24:08+00:00"
         }
     ],
     "promote": [
@@ -81,6 +81,34 @@
             "langcode": "en"
         }
     ],
-    "body": [],
-    "field_items": []
+    "body": [
+        {
+            "value": "<p>Centarro\u2019s Drupal Commerce distribution, with a catalogue, cart, checkout and blog in Nuxt. Add an item to your cart, choose Shop together and share the link: everyone who opens it fills the same cart, live. The store takes no money, and it resets every day.<\/p>\r\n",
+            "format": "basic_html",
+            "processed": "<p>Centarro\u2019s Drupal Commerce distribution, with a catalogue, cart, checkout and blog in Nuxt. Add an item to your cart, choose Shop together and share the link: everyone who opens it fills the same cart, live. The store takes no money, and it resets every day.<\/p>",
+            "summary": null
+        }
+    ],
+    "field_items": [
+        {
+            "target_type": "paragraph",
+            "target_uuid": "5bdbf225-d881-4ec0-ad46-4cb38ed921f1"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "12f6c344-3e76-4b67-99b9-52bd8da2475c"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "3639c4cf-ae9f-4e84-895b-f7b82c19d4de"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "fc7ab7d6-da8f-4b99-81b3-d1b1999b2ccf"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "37cde79b-15b1-4a1a-b3cb-1f2f11dc1e1b"
+        }
+    ]
 }

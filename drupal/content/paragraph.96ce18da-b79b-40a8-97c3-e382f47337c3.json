@@ -56,5 +56,10 @@
             "target_type": "media",
             "target_uuid": "20485308-0cdf-4ade-a8f7-eb4b01d17f32"
         }
+    ],
+    "field_description": [
+        {
+            "value": "Start a table, share the code and play with up to four friends. Pick a dish, pass your hand to the left and plate the best menu over three rounds."
+        }
     ]
 }

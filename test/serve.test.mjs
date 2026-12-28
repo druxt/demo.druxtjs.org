@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 
-import { resolveFile, serve } from '../scripts/serve.mjs'
+import { headersFor, resolveFile, serve } from '../scripts/serve.mjs'
 
 // Node 16 compatible on purpose: this is the Node the site builds on, and a
 // test that needs a newer one would only ever run in the pipeline.
@@ -45,6 +45,23 @@ test('a path that escapes the root resolves to nothing', () => {
 
 test('a missing path resolves to nothing', () => {
   assert.equal(resolveFile(root, '/missing'), null)
+})
+
+test('a path takes the headers _headers gives it, as the host sends them', () => {
+  const rules = [
+    '# A comment.',
+    '/*',
+    '  Link: </llms.txt>; rel="describedby"',
+    '/',
+    '  X-One: 1',
+    '',
+    '/about',
+    '  X-Two: 2',
+  ].join('\n')
+  const link = { link: '</llms.txt>; rel="describedby"' }
+  assert.deepEqual(headersFor(rules, '/?a=b'), { ...link, 'x-one': '1' })
+  assert.deepEqual(headersFor(rules, '/robots.txt'), link)
+  assert.deepEqual(headersFor('', '/'), {})
 })
 
 test('the server serves generated routes and answers 404 elsewhere', async () => {

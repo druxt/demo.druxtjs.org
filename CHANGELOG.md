@@ -21,6 +21,11 @@ Changes to this site are recorded here. The format is
   manual pipeline job.
 - A dev container for VS Code, Codespaces and DevPod.
 - Brand styling, analytics and share metadata on the front page.
+- The Commerce Kickstart demo, led by Shop together, with links to its
+  catalogue, store, blog and source code.
+- A description for the highlight of each demo, edited in Drupal.
+- The Druxt examples, which run on StackBlitz: in the page in a Chromium
+  browser, and in a new tab anywhere else.
 
 ### Changed
 
@@ -28,6 +33,8 @@ Changes to this site are recorded here. The format is
   Drupal 9.4 site and the core patch it needed are gone.
 - The front end installs with npm. The unused `yarn.lock` is gone.
 - The GitHub workflow runs on every pull request, whatever it targets.
+- An example runs in a pane wider and taller than before, where the window has
+  the room. A running one can fill the window, and has a button to stop it.
 
 ### Removed
 

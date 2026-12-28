@@ -20,6 +20,40 @@ test.describe('the front page', () => {
     await expect(demo).toHaveAttribute('rel', /noopener/)
   })
 
+  test('names a highlight once, and describes it', async ({ page }) => {
+    await page.goto('/')
+    const highlight = page.getByRole('link', { name: 'The thing to try' }).first()
+    await expect(highlight.getByText('Shop together', { exact: true })).toHaveCount(1)
+    await expect(highlight.getByText('Two people, one cart.')).toBeVisible()
+    await expect(highlight.getByText('Open the demo')).toBeVisible()
+  })
+
+  test('runs an example in the page', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'a phone opens StackBlitz in a tab')
+    // The page is what is under test, so StackBlitz answers nothing.
+    await page.route('https://stackblitz.com/**', (route) => route.fulfill({ body: '' }))
+    await page.goto('/')
+    expect(await page.evaluate('crossOriginIsolated')).toBe(true)
+    await page.getByRole('button', { name: 'Drupal CMS Haven' }).click()
+    await page.getByRole('link', { name: 'Run Drupal CMS Haven' }).click()
+    await expect(page.locator('iframe')).toHaveAttribute('src', /druxt-example-haven.*corp=1/)
+    // An editor beside a preview needs more room than the text does, and the
+    // page still fits the window.
+    const text = await page.locator('#examples').boundingBox()
+    const pane = await page.locator('iframe').boundingBox()
+    expect(pane.width).toBeGreaterThan(text.width + 200)
+    expect(await page.evaluate('document.documentElement.scrollWidth <= innerWidth')).toBe(true)
+
+    await page.getByRole('button', { name: 'Full window' }).click()
+    const full = await page.getByRole('dialog', { name: 'Drupal CMS Haven' }).boundingBox()
+    expect(full.width).toBeGreaterThan(pane.width)
+    expect(full.height).toBeGreaterThan(pane.height)
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await page.getByRole('button', { name: 'Stop' }).click()
+    await expect(page.locator('iframe')).toHaveCount(0)
+  })
+
   test('matches the committed baseline @visual', async ({ page }) => {
     await page.goto('/')
     await page.waitForLoadState('networkidle')
