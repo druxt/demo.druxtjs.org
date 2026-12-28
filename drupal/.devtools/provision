@@ -63,18 +63,21 @@ if (preg_match('/^profile:\s*(\S+)/m', (string) file_get_contents('config/core.e
   $profile = $matches[1];
 }
 drush('site:install %s --yes --sites-subdir=default', $profile);
+// Before Tome is enabled: from then on it exports every configuration change, so
+// setting the UUID would replace the committed system.site.yml with the fresh
+// site's, its front page included.
+if (preg_match('/^uuid:\s*(\S+)/m', (string) file_get_contents('config/system.site.yml'), $matches)) {
+  drush('config:set system.site uuid %s --yes', $matches[1]);
+}
 drush('pm:enable tome_sync --yes');
 PASS('Site installed from the %s profile.', $profile);
 
-// The steps of `drush tome:import`, run one at a time: a configuration import
-// with the site UUID set to the export's first, then the content through
+// The steps of `drush tome:import`, run one at a time: a configuration import,
+// with the site UUID already set to the export's, then the content through
 // .devtools/import-content.php in this process. `tome:import` itself runs
 // each step in a Drush sub-process, and the command line it builds for those
 // does not start under Drush 13.
 TASK('Importing the configuration.');
-if (preg_match('/^uuid:\s*(\S+)/m', (string) file_get_contents('config/system.site.yml'), $matches)) {
-  drush('config:set system.site uuid %s --yes', $matches[1]);
-}
 drush('config:import --yes');
 drush('cache:rebuild');
 PASS('Configuration imported.');
