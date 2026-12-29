@@ -57,4 +57,14 @@ describe('ConsentBanner', () => {
     await wrapper.vm.$nextTick()
     expect(wrapper.find('section').exists()).toBe(true)
   })
+
+  test.each([
+    ['a build with no analytics', { enabled: false }],
+    ['a host or a browser that is not measured', { can: false }],
+  ])('Cookie settings ask nothing on %s', async (_, options) => {
+    const { wrapper, $nuxt } = await mount({ answer: 'granted', ...options })
+    $nuxt.$emit('consent:open')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('section').exists()).toBe(false)
+  })
 })

@@ -63,4 +63,9 @@ describe('on load', () => {
     install({ analytics: enabled })
     expect(analytics.start).toHaveBeenCalledTimes(starts)
   })
+
+  test('listens for a no in another tab', () => {
+    install()
+    expect(analytics.stopWithOtherTabs).toHaveBeenCalledWith(window)
+  })
 })

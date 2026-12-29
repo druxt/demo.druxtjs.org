@@ -1,4 +1,9 @@
-import { canMeasure, readConsent, start } from '~/lib/analytics'
+import {
+  canMeasure,
+  readConsent,
+  start,
+  stopWithOtherTabs,
+} from '~/lib/analytics'
 
 /**
  * `$track(name, params)` - this site's only GA4 event entry point.
@@ -13,7 +18,8 @@ import { canMeasure, readConsent, start } from '~/lib/analytics'
  * `window.gtag` is undefined without a yes, and in dev and on deploy previews,
  * because `analytics` is on only for main. Every call is a no-op there.
  *
- * It also starts the tag for a visitor who allowed it on an earlier visit.
+ * It also starts the tag for a visitor who allowed it on an earlier visit,
+ * and stops it when they say no in another tab.
  *
  * @param {object} context - The Nuxt context.
  * @param {Function} inject - Nuxt's injector, used to expose `$track`.
@@ -25,6 +31,7 @@ export default ({ $config }, inject) => {
     readConsent(window) === 'granted'
   )
     start(window)
+  stopWithOtherTabs(window)
 
   inject('track', (name, params = {}) => {
     if (typeof window === 'undefined' || typeof window.gtag !== 'function')

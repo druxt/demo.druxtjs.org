@@ -1,4 +1,4 @@
-/* global beforeEach, describe, expect, test */
+/* global beforeEach, describe, expect, jest, test */
 
 import {
   GA_MEASUREMENT_ID as ID,
@@ -6,6 +6,7 @@ import {
   readConsent,
   setConsent,
   start,
+  stopWithOtherTabs,
 } from './analytics'
 
 /** A browser window, as far as analytics reads one. */
@@ -77,6 +78,44 @@ describe('start', () => {
     ])
     // gtag.js ignores an array: the entry has to be an arguments object.
     expect(Array.isArray(win.dataLayer[1])).toBe(false)
+  })
+
+  test('counts a page once, however often the visitor allows it', () => {
+    const win = browser()
+    start(win)
+    start(win)
+    expect(win.dataLayer.filter(([name]) => name === 'config')).toHaveLength(2)
+    expect(win.dataLayer[2][2]).toEqual({
+      site_section: 'demos',
+      send_page_view: false,
+    })
+  })
+})
+
+describe('stopWithOtherTabs', () => {
+  /** A tab that measures, and what it hears of the others' storage. */
+  const tab = () => {
+    const win = { ...browser(), addEventListener: jest.fn() }
+    start(win)
+    stopWithOtherTabs(win)
+    const [[event, hear]] = win.addEventListener.mock.calls
+    expect(event).toBe('storage')
+    return { win, hear }
+  }
+
+  test('a no in another tab stops this one', () => {
+    const { win, hear } = tab()
+    hear({ key: 'druxt_consent', newValue: 'denied' })
+    expect(win.gtag).toBeUndefined()
+    expect(win[`ga-disable-${ID}`]).toBe(true)
+  })
+
+  test('nothing else there stops it', () => {
+    const { win, hear } = tab()
+    hear({ key: 'druxt_consent', newValue: null })
+    hear({ key: 'druxt_consent', newValue: 'granted' })
+    hear({ key: 'other', newValue: 'denied' })
+    expect(typeof win.gtag).toBe('function')
   })
 })
 

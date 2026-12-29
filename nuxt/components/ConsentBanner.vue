@@ -41,11 +41,7 @@ export default {
   }),
 
   mounted() {
-    // Previews and local builds measure nothing, so they never ask.
-    this.open =
-      this.$config.analytics &&
-      canMeasure(window) &&
-      readConsent(window) === null
+    if (readConsent(window) === null) this.show()
     this.$nuxt.$on('consent:open', this.show)
   },
 
@@ -54,9 +50,12 @@ export default {
   },
 
   methods: {
-    /** Asks again, from the footer's Cookie settings. */
+    /**
+     * Asks, also from the footer's Cookie settings. Previews, local builds and
+     * browsers left out measure nothing, so they never ask.
+     */
     show() {
-      this.open = true
+      this.open = !!this.$config.analytics && canMeasure(window)
     },
 
     /** Records the answer and stops asking. */

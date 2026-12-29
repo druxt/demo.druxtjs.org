@@ -63,14 +63,19 @@ export const start = (win) => {
     // gtag.js skips anything in the queue that isn't an arguments object.
     win.dataLayer.push(arguments)
   }
-  if (!win.document.querySelector(`script[src="${src}"]`)) {
+  const loaded = !!win.document.querySelector(`script[src="${src}"]`)
+  if (!loaded) {
     const script = win.document.createElement('script')
     script.async = true
     script.src = src
     win.document.head.appendChild(script)
     win.gtag('js', new Date())
   }
-  win.gtag('config', GA_MEASUREMENT_ID, { site_section: 'demos' })
+  // Each config counts a page view, and a second yes is on the same page.
+  win.gtag('config', GA_MEASUREMENT_ID, {
+    site_section: 'demos',
+    ...(loaded && { send_page_view: false }),
+  })
 }
 
 /** Stop a tag that can't be unloaded, and expire the cookies it set. */
@@ -105,3 +110,14 @@ export const setConsent = (win, choice) => {
   if (choice === 'granted') start(win)
   else stop(win)
 }
+
+/**
+ * Stop here too when the visitor says no in another tab, which only the browser
+ * tells this one. The answer is stored already.
+ *
+ * @param {Window} win - The browser's window.
+ */
+export const stopWithOtherTabs = (win) =>
+  win.addEventListener('storage', ({ key, newValue }) => {
+    if (key === CONSENT && newValue === 'denied') stop(win)
+  })
