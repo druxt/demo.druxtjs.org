@@ -1,21 +1,38 @@
+import {
+  canMeasure,
+  readConsent,
+  start,
+  stopWithOtherTabs,
+} from '~/lib/analytics'
+
 /**
  * `$track(name, params)` - this site's only GA4 event entry point.
  *
- * Dispatches through the global `gtag()` defined by the inline snippet in
- * nuxt.config.js, and never by pushing to `window.dataLayer` directly. That
+ * Dispatches through the global `gtag()` that lib/analytics.js defines once a
+ * visitor allows it, and never by pushing to `window.dataLayer` directly. That
  * distinction is load-bearing rather than stylistic: gtag.js only processes
  * queue entries that are genuine `arguments` objects, so a pushed array
  * literal is enqueued and then silently ignored - the event never reaches
  * GA4, nothing logs an error, and the metric reads as a real zero.
  *
- * `window.gtag` is undefined in dev and on deploy previews, because the
- * snippet is gated on ANALYTICS_ENABLED, so every call here is a no-op there.
- * That is deliberate: preview traffic must not reach the production property.
+ * `window.gtag` is undefined without a yes, and in dev and on deploy previews,
+ * because `analytics` is on only for main. Every call is a no-op there.
  *
- * @param {object} context - The Nuxt context (unused; required by the signature).
+ * It also starts the tag for a visitor who allowed it on an earlier visit,
+ * and stops it when they say no in another tab.
+ *
+ * @param {object} context - The Nuxt context.
  * @param {Function} inject - Nuxt's injector, used to expose `$track`.
  */
-export default (context, inject) => {
+export default ({ $config }, inject) => {
+  if (
+    $config.analytics &&
+    canMeasure(window) &&
+    readConsent(window) === 'granted'
+  )
+    start(window)
+  stopWithOtherTabs(window)
+
   inject('track', (name, params = {}) => {
     if (typeof window === 'undefined' || typeof window.gtag !== 'function')
       return

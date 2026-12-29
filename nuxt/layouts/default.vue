@@ -1,6 +1,7 @@
 <template>
   <div class="min-h-screen bg-ink-bg text-ink-text antialiased">
     <Nuxt />
+    <ConsentBanner />
   </div>
 </template>
 
